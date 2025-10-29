@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KOMMUNURI TEJESH KUMAR — Portfolio</title>
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<style>
+  /* -------- Global layout & reset -------- */
+  * { box-sizing: border-box; margin:0; padding:0; }
+  html,body { height:100%; font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:#05060a; color:#cfe9ff; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+  a { color:inherit; text-decoration:none; }
+
+  /* -------- Animated starfield / gradient background -------- */
+  :root{
+    --bg:#04050a;
+    --accent:#3ec0ff;
+    --accent-2:#1a70ff;
+    --glass: rgba(255,255,255,0.04);
+    --glass-2: rgba(255,255,255,0.02);
+    --card-shadow: 0 8px 30px rgba(7,10,25,0.6);
+  }
+
+  .bg-wrap{
+    position:fixed; inset:0; z-index:-2; overflow:hidden;
+    background: linear-gradient(180deg, rgba(6,9,20,1) 0%, rgba(2,4,9,1) 100%);
+  }
+  .bg-gradient {
+    position:absolute; inset:-20% -10%; transform: rotate(15deg);
+    background: radial-gradient( circle at 20% 10%, rgba(26,112,255,0.12), transparent 8%),
+                radial-gradient( circle at 80% 90%, rgba(62,192,255,0.06), transparent 10%);
+    filter: blur(60px);
+    animation: floatSlow 12s linear infinite;
+  }
+  @keyframes floatSlow { 0%{transform:translateY(0) rotate(15deg)}50%{transform:translateY(6%) rotate(15deg)}100%{transform:translateY(0) rotate(15deg)} }
+
+  /* subtle moving grid */
+  .grid {
+    position:absolute; inset:0; opacity:0.06;
+    background-image:
+      linear-gradient(180deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 160px 160px, 160px 160px;
+    transform: translateZ(0);
+  }
+
+  /* -------- Main container -------- */
+  .wrap {
+    max-width:1100px; margin:48px auto; padding:32px;
+    display:grid; grid-template-columns: 360px 1fr; gap:28px;
+  }
+
+  /* -------- Left column (card) -------- */
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:18px; padding:28px; box-shadow:var(--card-shadow); position:relative;
+    border:1px solid rgba(255,255,255,0.03); overflow:hidden;
+  }
+
+  .avatar {
+    width:110px; height:110px; border-radius:16px; display:inline-grid; place-items:center;
+    background: linear-gradient(135deg,var(--accent),var(--accent-2)); color:#021026; font-weight:700; font-size:32px;
+    box-shadow: 0 8px 30px rgba(26,112,255,0.14), inset 0 -6px 24px rgba(255,255,255,0.06);
+  }
+
+  .name { font-size:20px; letter-spacing:0.6px; margin-top:12px; font-weight:700; color:#e6f7ff; }
+  .subtitle { font-size:13px; margin-top:6px; color:rgba(255,255,255,0.55); }
+
+  .contact { margin-top:18px; display:flex; flex-direction:column; gap:8px; font-size:13px; color:rgba(255,255,255,0.75); }
+  .chip { display:flex; gap:10px; align-items:center; padding:8px 10px; border-radius:10px; background:var(--glass); border:1px solid rgba(255,255,255,0.02); }
+
+  .download-btn {
+    margin-top:18px; display:inline-flex; gap:10px; align-items:center; padding:12px 16px; border-radius:12px;
+    background: linear-gradient(90deg, rgba(26,112,255,0.14), rgba(62,192,255,0.08));
+    border:1px solid rgba(62,192,255,0.16); cursor:pointer; font-weight:600; color:#dff8ff;
+    transition: transform .18s ease, box-shadow .18s ease;
+    box-shadow: 0 6px 30px rgba(26,112,255,0.08);
+  }
+  .download-btn:hover { transform:translateY(-4px); box-shadow: 0 20px 60px rgba(26,112,255,0.12); }
+
+  .skill-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .skill { font-size:12px; padding:6px 8px; border-radius:8px; background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); color:#cfe9ff; }
+
+  /* -------- Right column (content) -------- */
+  .content {
+    background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+    border-radius:18px; padding:28px; box-shadow:var(--card-shadow); border:1px solid rgba(255,255,255,0.02);
+    min-height:520px;
+  }
+
+  .section { margin-bottom:22px; }
+  .section h3 { font-size:16px; color:#e9f8ff; margin-bottom:12px; display:flex; align-items:center; gap:12px; }
+  .glow-tag { padding:6px 10px; border-radius:999px; font-size:13px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#021026; font-weight:700; box-shadow:0 8px 30px rgba(26,112,255,0.12); }
+
+  .summary { color:rgba(255,255,255,0.78); line-height:1.5; font-size:14px; }
+
+  .timeline { display:flex; flex-direction:column; gap:12px; }
+  .timeline .item { background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005)); border-radius:10px; padding:12px; border:1px solid rgba(255,255,255,0.02); }
+  .timeline .title { font-weight:700; color:#e8f8ff; font-size:14px; }
+  .timeline .meta { color:rgba(255,255,255,0.48); font-size:12px; margin-top:6px; }
+
+  .projects { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+  .project { padding:12px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005)); border:1px solid rgba(255,255,255,0.02); }
+  .project .p-title { font-weight:700; color:#dff8ff; font-size:13px; }
+  .project .p-desc { font-size:13px; color:rgba(255,255,255,0.7); margin-top:6px; }
+
+  /* -------- Footer / small details -------- */
+  .meta-line { display:flex; gap:12px; margin-top:10px; color:rgba(255,255,255,0.45); font-size:12px; flex-wrap:wrap; }
+  .cta-row { display:flex; gap:12px; align-items:center; margin-top:18px; }
+
+  /* Responsiveness */
+  @media (max-width:980px){
+    .wrap { grid-template-columns: 1fr; padding:18px; }
+    .projects { grid-template-columns: 1fr; }
+  }
+
+  /* Subtle hover animation for project cards */
+  .project:hover { transform: translateY(-6px) scale(1.01); transition: transform .22s ease; box-shadow: 0 30px 80px rgba(2,10,30,0.6); }
+
+  /* small animated accent lines */
+  .accent-line { height:4px; width:80px; border-radius:6px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); box-shadow:0 8px 30px rgba(26,112,255,0.12); margin-bottom:8px; }
+
+  /* subtle floating dots */
+  .dots { position:absolute; right:-70px; top:-60px; opacity:0.06; width:360px; height:360px; background:
+    radial-gradient(circle at 20% 20%, rgba(62,192,255,0.16), transparent 6%),
+    radial-gradient(circle at 70% 70%, rgba(26,112,255,0.12), transparent 4%); filter: blur(18px); transform:rotate(25deg); }
+</style>
+</head>
+<body>
+  <div class="bg-wrap">
+    <div class="bg-gradient"></div>
+    <div class="grid"></div>
+  </div>
+
+  <main class="wrap" role="main">
+    <aside class="card" aria-label="profile card">
+      <div style="display:flex; gap:14px; align-items:center;">
+        <div class="avatar" aria-hidden="true">KT</div>
+        <div>
+          <div class="name">KOMMUNURI TEJESH KUMAR</div>
+          <div class="subtitle">Software Developer |  ML Enthusiast</div>
+        </div>
+      </div>
+
+      <div class="contact" style="margin-top:14px;">
+        <div class="chip"><strong>Location:</strong>&nbsp;<span style="color:rgba(255,255,255,0.7); margin-left:6px;">4-386 Sanjeevaraopeta, Giddalur</span></div>
+        <div class="chip"><strong>Phone:</strong>&nbsp;<span style="color:rgba(255,255,255,0.7); margin-left:6px;">+91-7981313095</span></div>
+        <div class="chip"><strong>Email:</strong>&nbsp;<span style="color:rgba(255,255,255,0.7); margin-left:6px;">tejakommunuri3@gmail.com</span></div>
+      </div>
+
+      <button class="download-btn" id="downloadResume" title="Download resume (PDF)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M.5 9.9A.5.5 0 0 1 1 9.4h4.5V1.5a.5.5 0 0 1 1 0v7.9H14a.5.5 0 0 1 .354.854l-6 6a.5.5 0 0 1-.708 0l-6-6A.5.5 0 0 1 .5 9.9z"/>
+        </svg>
+        Download Resume
+      </button>
+
+      <div style="margin-top:18px;">
+        <div class="accent-line"></div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.8); margin-top:10px;">Technical Skills</div>
+        <div class="skill-list" style="margin-top:10px;">
+          <span class="skill">Python</span>
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript (Basics)</span>
+          <span class="skill">SQL / Oracle-SQL</span>
+          <span class="skill">Git (Basic)</span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div style="font-size:13px; color:rgba(255,255,255,0.8); margin-bottom:8px;">Hobbies</div>
+        <div style="color:rgba(255,255,255,0.68); font-size:13px;">
+          Singing • Dancing • Listening to horror stories
+        </div>
+      </div>
+
+      <div style="position:relative; margin-top:18px;">
+        <div class="dots" aria-hidden="true"></div>
+      </div>
+    </aside>
+
+    <section class="content" aria-label="main portfolio">
+      <div class="section">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <h1 style="font-size:22px; color:#f0fdff; margin-bottom:6px;">Hi — I'm Tejesh</h1>
+            <div style="color:rgba(255,255,255,0.78); font-size:15px; max-width:72%;">
+              Enthusiastic software developer fresher with strong software developer knowledge and a passion for building reliable systems and exploring data science & machine learning.
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px; color:rgba(255,255,255,0.45);">B.Tech (CSE) — Sri Venkateswara College Of Engineering, Kadapa</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.45); margin-top:8px;">Batch: 2021–2025 • Percentage: ~72%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3><span class="glow-tag">EXPERIENCE</span></h3>
+        <div class="timeline">
+          <div class="item">
+            <div class="title">Hackathon — Team Lead (JATAYU)</div>
+            <div class="meta">Led a 4-member team; developed web automation testing solution using Python + Selenium within 24 hours. Designed automated test scripts, planned test cases, tracked bugs, presented project to judges.</div>
+          </div>
+          <div class="item">
+            <div class="title">Project — Phishing Detection Through Hybrid Learning</div>
+            <div class="meta">
+              Led a team of five to build a phishing URL detection system using Decision Tree, Random Forest, Naïve Bayes, Gradient Boosting, KNN, SVC and a hybrid LR+SVC+DT ensemble. Used feature selection, cross-validation and GridSearch for tuning.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3><span class="glow-tag">PROJECTS</span></h3>
+        <div class="projects">
+          <div class="project">
+            <div class="p-title">Phishing Detection (ML)</div>
+            <div class="p-desc">Hybrid ensemble model for URL classification — used feature selection, cross-validation & hyperparameter tuning to increase detection performance. Evaluated using precision, recall, F1-score, specificity.</div>
+          </div>
+          <div class="project">
+            <div class="p-title">Web Automation (Selenium)</div>
+            <div class="p-desc">24-hour hackathon project: automated test scripts for end-to-end validation and bug detection; collaborated on test planning and reporting.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3><span class="glow-tag">AREAS OF INTEREST</span></h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div class="chip">Software Development</div>
+          <div class="chip">Automation Testing</div>
+          <div class="chip">Data Science & ML</div>
+          <div class="chip">DSA & Problem Solving</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3><span class="glow-tag">EDUCATION</span></h3>
+        <div class="timeline">
+          <div class="item">
+            <div class="title">B.Tech (CSE) — Sri Venkateswara College Of Engineering, Kadapa</div>
+            <div class="meta">2021 - 2025 | ~72%</div>
+          </div>
+          <div class="item">
+            <div class="title">Intermediate — Loyola Jr College, Darsi</div>
+            <div class="meta">2019 - 2021 | ~73%</div>
+          </div>
+          <div class="item">
+            <div class="title">SSC — Z P High School Sanjeevaraopeta</div>
+            <div class="meta">2018 - 2019 | ~92%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.8);">Want to collaborate or interview me?</div>
+          <div class="meta-line">
+            <div>tejakommunuri3@gmail.com</div>
+            <div>+91-7981313095</div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button id="hireBtn" class="download-btn" style="background:transparent; border:1px solid rgba(62,192,255,0.14);">
+            Let's Talk
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Smooth entrance animation
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.card, .content').forEach((el, i) => {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(18px) scale(.995)';
+        setTimeout(() => {
+          el.style.transition = 'transform .6s cubic-bezier(.2,.9,.3,1), opacity .6s';
+          el.style.opacity = 1;
+          el.style.transform = 'translateY(0) scale(1)';
+        }, 120 * i);
+      });
+    });
+
+    // Download resume by fetching the PDF placed alongside the HTML.
+    // Make sure the filename matches exactly: "teja bro resume.pdf"
+    const resumeFilename = 'teja bro resume.pdf'; // put your uploaded PDF in the same folder
+    const downloadBtn = document.getElementById('downloadResume');
+
+    async function downloadResume() {
+      downloadBtn.disabled = true;
+      downloadBtn.textContent = 'Preparing...';
+      try {
+        const resp = await fetch(resumeFilename);
+        if (!resp.ok) throw new Error('Could not fetch resume. Make sure "' + resumeFilename + '" is in the same folder as this HTML file.');
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'KOMMUNURI_TEJESH_KUMAR_Resume.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        downloadBtn.textContent = 'Downloaded';
+        setTimeout(()=> downloadBtn.textContent = 'Download Resume', 1600);
+      } catch (err) {
+        console.error(err);
+        alert('Error downloading resume: ' + err.message + '\\nMake sure the file "' + resumeFilename + '" is present.');
+        downloadBtn.textContent = 'Download Resume';
+      } finally {
+        downloadBtn.disabled = false;
+      }
+    }
+
+    downloadBtn.addEventListener('click', downloadResume);
+
+    // Hire button — simple scroll to contact (or open mailto)
+    document.getElementById('hireBtn').addEventListener('click', ()=>{
+      window.location.href = 'mailto:tejakommunuri3@gmail.com?subject=Opportunity%20for%20Tejesh';
+    });
+  </script>
+</body>
+</html>
